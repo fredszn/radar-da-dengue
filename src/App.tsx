@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { MUNICIPIO } from './config'
 import { Acompanhar } from './paginas/Acompanhar'
 import { Agente } from './paginas/Agente'
+import { AlertaSemana } from './paginas/AlertaSemana'
 import { Denunciar } from './paginas/Denunciar'
 import { Inicio } from './paginas/Inicio'
 import { MapaPublico } from './paginas/MapaPublico'
@@ -30,6 +31,7 @@ export function App() {
           <NavLink to="/denunciar">Denunciar</NavLink>
           <NavLink to="/acompanhar">Acompanhar</NavLink>
           <NavLink to="/mapa">Mapa</NavLink>
+          <NavLink to="/alerta">Alerta</NavLink>
           <NavLink to="/agente">Agente</NavLink>
         </nav>
       </header>
@@ -40,6 +42,7 @@ export function App() {
           <Route path="/denunciar" element={<Denunciar key={key} />} />
           <Route path="/acompanhar/:protocolo?" element={<Acompanhar />} />
           <Route path="/mapa" element={<MapaPublico />} />
+          <Route path="/alerta" element={<AlertaSemana />} />
           <Route path="/agente" element={<Agente />} />
           <Route path="*" element={<Inicio />} />
         </Routes>
