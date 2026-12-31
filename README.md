@@ -8,7 +8,7 @@ Protótipo de web app para denunciar focos do *Aedes aegypti* em Piripiri-PI e a
 
 ## Triagem: resolver ou pedir visita
 
-Muitos focos são simples, e esperar um agente seria pior do que resolver na hora. Por isso, o app pergunta primeiro: **você consegue resolver agora, sem perigo?**
+Muitos focos são simples, e esperar um agente seria pior do que resolver na hora. Por isso, o app pergunta primeiro: **é fácil para você resolver?**
 
 - **Eu consigo resolver:** mostra o passo a passo para aquele tipo de foco. O morador confirma, e o foco nem entra na fila.
 - **Preciso de ajuda:** vira denúncia com protocolo e entra na fila priorizada do agente.
