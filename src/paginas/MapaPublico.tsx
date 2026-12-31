@@ -5,7 +5,7 @@ import { repositorio } from '../dados/repositorio'
 import { LADO_CELULA } from '../dominio/geo'
 import { calcularPrioridade, NOMES_NIVEL, textoPrazo, type Prioridade } from '../dominio/prioridade'
 import type { Coordenada, Eliminacao, FocoPublico } from '../dominio/tipos'
-import { buscarChuva } from '../servicos/chuva'
+import { buscarClima } from '../servicos/clima'
 
 const CORES = { alta: '#b3261e', media: '#b86e00', baixa: '#2b6c8f' }
 
@@ -65,12 +65,12 @@ export function MapaPublico() {
     Promise.all([
       repositorio.listarFocosPublicos(),
       repositorio.listarEliminacoes(),
-      buscarChuva(),
-    ]).then(([focos, feitas, mm]) => {
+      buscarClima(),
+    ]).then(([focos, feitas, clima]) => {
       if (!atual) return
-      setChuva(mm)
+      setChuva(clima?.recenteMm ?? null)
       setEliminacoes(feitas)
-      setAreas(agruparPorArea(focos, mm))
+      setAreas(agruparPorArea(focos, clima?.recenteMm ?? null))
     })
     return () => {
       atual = false

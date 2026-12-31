@@ -8,7 +8,7 @@ import { calcularIndicadores } from '../dominio/indicadores'
 import { calcularPrioridade, NOMES_NIVEL, ordenarPorPrioridade, type Prioridade } from '../dominio/prioridade'
 import { estaPendente, NOMES_STATUS, TIPOS, type Coordenada, type Denuncia, type Visita } from '../dominio/tipos'
 import { formatarData } from '../formato'
-import { buscarChuva } from '../servicos/chuva'
+import { buscarClima, type Clima } from '../servicos/clima'
 import { textoChuva } from './MapaPublico'
 
 /** Em "Outro", mostra o que o morador escreveu. */
@@ -74,7 +74,8 @@ function Entrada({ aoEntrar }: { aoEntrar: () => void }) {
 function Painel({ aoSair }: { aoSair: () => void }) {
   const [denuncias, setDenuncias] = useState<Denuncia[]>([])
   const [porMoradores, setPorMoradores] = useState(0)
-  const [chuva, setChuva] = useState<number | null>(null)
+  const [clima, setClima] = useState<Clima | null>(null)
+  const chuva = clima?.recenteMm ?? null
   const [carregando, setCarregando] = useState(true)
   const [aba, setAba] = useState<'pendentes' | 'encerradas'>('pendentes')
   const [selecionada, setSelecionada] = useState<string | null>(null)
@@ -85,7 +86,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
   }, [])
 
   useEffect(() => {
-    Promise.all([atualizar(), buscarChuva().then(setChuva)]).then(() => setCarregando(false))
+    Promise.all([atualizar(), buscarClima().then(setClima)]).then(() => setCarregando(false))
     // Ao voltar para esta aba, busca as denúncias novas.
     window.addEventListener('focus', atualizar)
     return () => window.removeEventListener('focus', atualizar)

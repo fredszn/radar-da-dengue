@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { AGENTE_DEMO } from '../config'
 import { calcularIndicadores } from '../dominio/indicadores'
 import type { NovaDenuncia } from '../dominio/tipos'
-import { somarChuva } from '../servicos/chuva'
 import { gerarProtocolo, normalizarProtocolo, RepositorioLocal } from './repositorioLocal'
 
 class Memoria implements Storage {
@@ -92,9 +91,4 @@ it('normaliza protocolos digitados de formas diferentes', () => {
   // Código que por acaso começa com RD, digitado sem o prefixo
   expect(normalizarProtocolo('RDAB23')).toBe('RD-RDAB23')
   expect(gerarProtocolo()).toMatch(/^RD-[A-HJ-NP-Z2-9]{6}$/)
-})
-
-it('soma a chuva e reconhece resposta sem dados', () => {
-  expect(somarChuva({ daily: { precipitation_sum: [1.5, null, 3] } })).toBe(4.5)
-  expect(somarChuva({})).toBeNull()
 })
