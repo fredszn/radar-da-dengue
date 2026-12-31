@@ -3,7 +3,7 @@ export interface Coordenada {
   lng: number
 }
 
-export type TipoFoco = 'caixa' | 'pneu' | 'lixo' | 'terreno' | 'vaso' | 'calha' | 'outro'
+export type TipoFoco = 'caixa' | 'pneu' | 'lixo' | 'terreno' | 'vaso' | 'calha' | 'balde' | 'outro'
 
 /**
  * aberta:     aguardando a primeira visita
@@ -67,6 +67,7 @@ export const TIPOS: Record<TipoFoco, { nome: string; pontos: number; dependeDeCh
   terreno: { nome: 'Terreno baldio', pontos: 12, dependeDeChuva: true },
   calha: { nome: 'Calha ou laje', pontos: 10, dependeDeChuva: true },
   vaso: { nome: 'Vaso de planta', pontos: 10, dependeDeChuva: false },
+  balde: { nome: 'Balde ou bebedouro', pontos: 10, dependeDeChuva: true },
   outro: { nome: 'Outro', pontos: 8, dependeDeChuva: false },
 }
 

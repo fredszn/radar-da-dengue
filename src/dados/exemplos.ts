@@ -26,12 +26,12 @@ const EXEMPLOS: Exemplo[] = [
   { tipo: 'pneu', dias: 8, norte: 300, leste: 220, descricao: 'Pneu usado como balanço.', visita: { resultado: 'resolvida', dias: 5, observacao: 'Pneu recolhido.' } },
   { tipo: 'caixa', larvas: true, dias: 12, norte: -250, leste: -820, descricao: 'Cisterna com larvas.', visita: { resultado: 'resolvida', dias: 9, observacao: 'Larvicida aplicado e tampa instalada.' } },
   { tipo: 'terreno', dias: 15, norte: 860, leste: 330, descricao: 'Terreno alagado.', visita: { resultado: 'resolvida', dias: 6, observacao: 'Terreno limpo pelo dono.' } },
-  { tipo: 'outro', dias: 6, norte: -720, leste: 120, descricao: 'Bebedouro de animal.', visita: { resultado: 'descartada', dias: 4, observacao: 'Água trocada todo dia, sem foco.' } },
+  { tipo: 'balde', dias: 6, norte: -720, leste: 120, descricao: 'Bebedouro de animal.', visita: { resultado: 'descartada', dias: 4, observacao: 'Água trocada todo dia, sem foco.' } },
 ]
 
 const ELIMINACOES: Pick<Exemplo, 'tipo' | 'dias' | 'norte' | 'leste'>[] = [
   { tipo: 'vaso', dias: 1, norte: 420, leste: -420 },
-  { tipo: 'outro', dias: 2, norte: -350, leste: 700 },
+  { tipo: 'balde', dias: 2, norte: -350, leste: 700 },
   { tipo: 'vaso', dias: 3, norte: 640, leste: 560 },
   { tipo: 'calha', dias: 5, norte: -1050, leste: -200 },
 ]

@@ -26,8 +26,11 @@ const PASSOS_2024: Fonte = {
 }
 const FIOCRUZ: Fonte = { nome: 'Fiocruz', link: 'https://www.ioc.fiocruz.br/dengue/folder.pdf' }
 
+/** "Outro" não tem guia: sem saber o que é, o caminho é pedir ajuda. */
+export type TipoComGuia = Exclude<TipoFoco, 'outro'>
+
 /** O que o próprio morador pode fazer em cada tipo de foco. */
-export const ORIENTACOES: Record<TipoFoco, Orientacao> = {
+export const ORIENTACOES: Record<TipoComGuia, Orientacao> = {
   caixa: {
     passos: [
       'Feche bem a caixa, o tonel ou o tambor, sem deixar frestas.',
@@ -71,13 +74,13 @@ export const ORIENTACOES: Record<TipoFoco, Orientacao> = {
     pedirVisitaSe: 'os vasos estiverem em local público ou em imóvel fechado.',
     fontes: [CARTILHA, FIOCRUZ],
   },
-  outro: {
+  balde: {
     passos: [
       'Esvazie o recipiente.',
       'Se for bebedouro de animal, lave toda semana com bucha ou escova.',
       'Mantenha baldes e bacias secos, cobertos ou abrigados da chuva.',
     ],
-    pedirVisitaSe: 'for piscina sem tratamento, imóvel fechado ou algo que você não alcança com segurança.',
+    pedirVisitaSe: 'estiver em imóvel fechado ou em lugar que você não alcança com segurança.',
     fontes: [CARTILHA, DICAS_2024],
   },
 }
