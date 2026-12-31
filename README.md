@@ -44,7 +44,7 @@ npm run build   # gera a pasta dist/
 
 Acesso de demonstração do agente: `agente@demo.local`, senha `demo1234`. O botão "Restaurar exemplos", no painel, volta aos dados iniciais.
 
-Para demonstrar o fluxo completo, abra duas abas no mesmo navegador: o morador em **Denunciar** e o agente em **Agente**. A denúncia aparece na fila sem recarregar, e o resultado da visita aparece em **Acompanhar**.
+Para demonstrar o fluxo completo, abra duas abas no mesmo navegador: o morador em **Denunciar** e o agente em **Área do agente**. A denúncia aparece na fila sem recarregar, e o resultado da visita aparece em **Acompanhar**.
 
 ## Funcionalidades
 

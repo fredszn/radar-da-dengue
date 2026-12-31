@@ -32,7 +32,9 @@ export function App() {
           <NavLink to="/acompanhar">Acompanhar</NavLink>
           <NavLink to="/mapa">Mapa</NavLink>
           <NavLink to="/alerta">Alerta</NavLink>
-          <NavLink to="/agente">Agente</NavLink>
+          <NavLink to="/agente" className="area-agente">
+            Área do agente
+          </NavLink>
         </nav>
       </header>
       <main>
