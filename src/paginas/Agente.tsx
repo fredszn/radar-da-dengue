@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Marker, useMap } from 'react-leaflet'
+import { IconeChuva } from '../componentes/Icones'
 import { EnquadrarPontos, Mapa, marcador } from '../componentes/Mapa'
 import { Regua } from '../componentes/Regua'
 import { AGENTE_DEMO } from '../config'
 import { repositorio, restaurarExemplos } from '../dados/repositorio'
-import type { Clima } from '../dominio/alerta'
+import { vaiChover, type Clima } from '../dominio/alerta'
 import { calcularIndicadores } from '../dominio/indicadores'
 import { calcularPrioridade, NOMES_NIVEL, ordenarPorPrioridade, type Prioridade } from '../dominio/prioridade'
 import { estaPendente, NOMES_STATUS, TIPOS, type Coordenada, type Denuncia, type Visita } from '../dominio/tipos'
@@ -164,6 +165,8 @@ function Painel({ aoSair }: { aoSair: () => void }) {
         </div>
       </dl>
 
+      <AvisoDeChuva clima={clima} fila={fila} />
+
       <div className="painel">
         <div className="painel-mapa">
           <Mapa>
@@ -227,6 +230,24 @@ function Painel({ aoSair }: { aoSair: () => void }) {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Sugere antecipar visitas quando há chuva prevista e focos que enchem com ela. */
+function AvisoDeChuva({ clima, fila }: { clima: Clima | null; fila: Item[] }) {
+  const dias = clima?.previsao.filter(vaiChover).length ?? 0
+  const expostos = fila.filter((d) => TIPOS[d.tipo].dependeDeChuva).length
+  if (dias === 0 || expostos === 0) return null
+  return (
+    <p className="alerta aviso-chuva">
+      <IconeChuva />
+      <span>
+        <strong>Deve chover em {dias} dos próximos 7 dias.</strong>{' '}
+        {expostos === 1
+          ? '1 foco pendente enche com a chuva. Se puder, antecipe a visita.'
+          : `${expostos} focos pendentes enchem com a chuva. Se puder, antecipe essas visitas.`}
+      </span>
+    </p>
   )
 }
 
