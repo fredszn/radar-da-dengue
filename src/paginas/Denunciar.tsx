@@ -150,7 +150,7 @@ export function Denunciar() {
 
       {tipo && (
         <fieldset>
-          <legend>Você consegue resolver agora, sem perigo?</legend>
+          <legend>É fácil para você resolver?</legend>
           <div className="opcoes grandes">
             <label>
               <input type="radio" name="resolve" checked={resolve === true} onChange={() => responder(true)} />
