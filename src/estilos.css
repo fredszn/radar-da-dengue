@@ -61,6 +61,7 @@ section, form { display: grid; gap: 16px; }
 .botao:disabled { opacity: 0.55; cursor: default; }
 .ligacao { justify-self: start; border: 0; background: none; padding: 10px 8px; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.acoes [role="status"] { align-self: center; }
 
 fieldset { min-width: 0; margin: 0; padding: 20px; display: grid; gap: 14px; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; }
 legend { float: left; padding: 0; font-size: 1.125rem; font-weight: 700; }

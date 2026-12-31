@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { CopiarProtocolo } from '../componentes/CopiarProtocolo'
 import { GuiaEliminacao } from '../componentes/GuiaEliminacao'
 import { IconeAjuda, IconeResolver } from '../componentes/Icones'
 import { SeletorLocal } from '../componentes/SeletorLocal'
@@ -105,8 +106,9 @@ export function Denunciar() {
     return (
       <section className="estreita">
         <h1>Denúncia registrada</h1>
-        <p>Anote o protocolo. É com ele que você acompanha a visita.</p>
+        <p>Copie ou anote o protocolo. Com ele, você acompanha a visita.</p>
         <p className="protocolo">{protocolo}</p>
+        <CopiarProtocolo protocolo={protocolo} />
         <div className="acoes">
           <Link className="botao" to={`/acompanhar/${protocolo}`}>
             Acompanhar agora
