@@ -13,6 +13,8 @@ Muitos focos são simples, e esperar um agente seria pior do que resolver na hor
 - **Eu consigo resolver:** mostra o passo a passo para aquele tipo de foco. O morador confirma, e o foco nem entra na fila.
 - **Preciso de ajuda:** vira denúncia com protocolo e entra na fila priorizada do agente.
 
+Quem escolhe **Outro** pode escrever o que encontrou e vai direto para o pedido de ajuda. Só o agente vê esse texto.
+
 As orientações se baseiam na [cartilha do Ministério da Saúde](https://www.gov.br/saude/pt-br/campanhas-da-saude/2022/combate-ao-mosquito-aedes-aegypti/acesse-as-pecas/cartilha-combate-ao-mosquito.pdf), nas [8 dicas](https://agenciagov.ebc.com.br/noticias/202412/confira-8-dicas-para-prevenir-os-focos-do-mosquito-com-apenas-10-minutos-por-semana) e nos [10 passos](https://agenciagov.ebc.com.br/noticias/202402/confira-10-passos-para-eliminar-focos-do-mosquito-da-dengue) do Ministério e no [material da Fiocruz](https://www.ioc.fiocruz.br/dengue/folder.pdf). Os avisos de quando pedir ajuda são cuidados definidos por este projeto.
 
 As duas respostas têm ícone e evitam "sim" e "não", para não depender de vírgula nem de leitura fluente.
