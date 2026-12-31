@@ -70,6 +70,15 @@ export class RepositorioLocal implements Repositorio {
     return this.lerEliminacoes().map((e) => ({ ...e, local: e.local && centroDaCelula(e.local) }))
   }
 
+  /** O navegador dispara "storage" só nas outras abas, nunca na que gravou. */
+  aoMudar(avisar: () => void): () => void {
+    const aoGravar = (e: StorageEvent) => {
+      if (e.key === CHAVE || e.key === CHAVE_ELIMINACOES) avisar()
+    }
+    window.addEventListener('storage', aoGravar)
+    return () => window.removeEventListener('storage', aoGravar)
+  }
+
   async entrar(email: string, senha: string): Promise<void> {
     if (email.trim().toLowerCase() !== AGENTE_DEMO.email || senha !== AGENTE_DEMO.senha) {
       throw new Error('E-mail ou senha incorretos.')
