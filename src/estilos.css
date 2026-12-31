@@ -127,7 +127,7 @@ article.cartao { display: grid; gap: 14px; padding: 20px; }
 .foco.aberto { border-color: var(--tinta); }
 .foco-resumo { display: grid; grid-template-columns: auto 1fr 170px; gap: 14px; align-items: center; width: 100%; padding: 14px 16px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 8px; cursor: pointer; }
 .foco-resumo:hover { background: #f6f8f6; }
-.foco-titulo { display: grid; }
+.foco-titulo { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .foco-detalhe { display: grid; gap: 12px; padding: 4px 16px 16px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
