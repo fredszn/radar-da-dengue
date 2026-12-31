@@ -6,6 +6,17 @@ Protótipo de web app para denunciar focos do *Aedes aegypti* em Piripiri-PI e a
 
 > As denúncias de exemplo são fictícias. Nesta versão, os dados ficam no navegador (`localStorage`): cada pessoa vê apenas o que registrou no próprio aparelho.
 
+## Triagem: resolver ou pedir visita
+
+Muitos focos são simples, e esperar um agente seria pior do que resolver na hora. Por isso, o app pergunta primeiro: **você consegue resolver agora, sem perigo?**
+
+- **Eu consigo resolver:** mostra o passo a passo para aquele tipo de foco. O morador confirma, e o foco nem entra na fila.
+- **Preciso de ajuda:** vira denúncia com protocolo e entra na fila priorizada do agente.
+
+As orientações se baseiam na [cartilha do Ministério da Saúde](https://www.gov.br/saude/pt-br/campanhas-da-saude/2022/combate-ao-mosquito-aedes-aegypti/acesse-as-pecas/cartilha-combate-ao-mosquito.pdf), nas [8 dicas](https://agenciagov.ebc.com.br/noticias/202412/confira-8-dicas-para-prevenir-os-focos-do-mosquito-com-apenas-10-minutos-por-semana) e nos [10 passos](https://agenciagov.ebc.com.br/noticias/202402/confira-10-passos-para-eliminar-focos-do-mosquito-da-dengue) do Ministério e no [material da Fiocruz](https://www.ioc.fiocruz.br/dengue/folder.pdf). Os avisos de quando pedir ajuda são cuidados definidos por este projeto.
+
+As duas respostas têm ícone e evitam "sim" e "não", para não depender de vírgula nem de leitura fluente.
+
 ## Como executar
 
 Requer Node.js 22 ou mais recente.
@@ -21,10 +32,11 @@ Acesso de demonstração do agente: `agente@demo.local`, senha `demo1234`. O bot
 
 ## Funcionalidades
 
-1. **Denúncia** com tipo de foco, larvas, local no mapa ou GPS, foto e protocolo.
-2. **Acompanhamento** pelo protocolo, com histórico de visitas.
-3. **Mapa de risco** público, por áreas de cerca de 220 m, sem mostrar o endereço exato.
-4. **Painel do agente** com login, fila priorizada, contagem regressiva, registro da visita e indicadores.
+1. **Triagem** com orientação para eliminar focos simples.
+2. **Denúncia** com tipo de foco, larvas, local no mapa ou GPS, foto e protocolo.
+3. **Acompanhamento** pelo protocolo, com histórico de visitas.
+4. **Mapa de risco** público, por áreas de cerca de 220 m, sem mostrar o endereço exato.
+5. **Painel do agente** com login, fila priorizada, contagem regressiva, registro da visita e indicadores.
 
 ## Como a prioridade é calculada
 
@@ -58,6 +70,7 @@ TypeScript, React, Vite, Vitest, Leaflet com mapas do [OpenStreetMap](https://ww
 
 - Sem servidor, uma denúncia feita no celular não aparece no computador, e o login é só demonstrativo. O próximo passo é o Supabase, com banco, fotos e login reais.
 - A contagem é uma estimativa: a temperatura altera o ciclo e a idade real do foco é desconhecida.
+- A eliminação pelo morador é autodeclarada: ninguém confere se o foco acabou.
 - A chuva é a mesma para toda a cidade.
 
 ## Uso de inteligência artificial

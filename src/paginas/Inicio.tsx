@@ -16,12 +16,12 @@ export function Inicio() {
         <div>
           <h1>Água parada pode virar mosquito em 7 dias.</h1>
           <p>
-            Avise a equipe de saúde de {MUNICIPIO.nome} onde há um foco. Cada denúncia abre uma contagem regressiva, e
-            os agentes visitam primeiro o que ainda dá tempo de eliminar.
+            Encontrou um foco em {MUNICIPIO.nome}? Se for simples, mostramos como eliminar agora. Se não, pedimos a
+            visita de um agente, com prioridade para o que ainda dá tempo de evitar.
           </p>
           <div className="acoes">
             <Link className="botao" to="/denunciar">
-              Denunciar um foco
+              Encontrei um foco
             </Link>
             <Link className="botao secundario" to="/acompanhar">
               Acompanhar denúncia
@@ -38,12 +38,12 @@ export function Inicio() {
       </section>
       <section className="passos">
         <div>
-          <h2>Você denuncia</h2>
-          <p>Marque o local no mapa, escolha o tipo de foco e envie uma foto. Não pedimos seu nome.</p>
+          <h2>Você resolve o simples</h2>
+          <p>Um pratinho com água não precisa de visita. O passo a passo segue materiais oficiais de saúde.</p>
         </div>
         <div>
-          <h2>O sistema prioriza</h2>
-          <p>A pontuação junta prazo, tipo de foco, larvas, focos vizinhos e a chuva da semana.</p>
+          <h2>O sistema prioriza o resto</h2>
+          <p>Terreno fechado ou caixa alta viram denúncia. A pontuação junta prazo, tipo de foco, larvas, focos vizinhos e a chuva da semana.</p>
         </div>
         <div>
           <h2>O agente visita</h2>

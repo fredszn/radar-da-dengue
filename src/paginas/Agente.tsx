@@ -69,12 +69,16 @@ function Entrada({ aoEntrar }: { aoEntrar: () => void }) {
 
 function Painel({ aoSair }: { aoSair: () => void }) {
   const [denuncias, setDenuncias] = useState<Denuncia[]>([])
+  const [porMoradores, setPorMoradores] = useState(0)
   const [chuva, setChuva] = useState<number | null>(null)
   const [carregando, setCarregando] = useState(true)
   const [aba, setAba] = useState<'pendentes' | 'encerradas'>('pendentes')
   const [selecionada, setSelecionada] = useState<string | null>(null)
 
-  const atualizar = useCallback(async () => setDenuncias(await repositorio.listarDenuncias()), [])
+  const atualizar = useCallback(async () => {
+    setDenuncias(await repositorio.listarDenuncias())
+    setPorMoradores((await repositorio.listarEliminacoes()).length)
+  }, [])
 
   useEffect(() => {
     Promise.all([atualizar(), buscarChuva().then(setChuva)]).then(() => setCarregando(false))
@@ -144,10 +148,14 @@ function Painel({ aoSair }: { aoSair: () => void }) {
           <dd>{indicadores.vencidos}</dd>
         </div>
         <div>
-          <dt>Eliminados a tempo</dt>
+          <dt>Eliminados a tempo por agentes</dt>
           <dd>
             {indicadores.aTempo} <small>de {indicadores.eliminados}</small>
           </dd>
+        </div>
+        <div>
+          <dt>Resolvidos por moradores</dt>
+          <dd>{porMoradores}</dd>
         </div>
       </dl>
 

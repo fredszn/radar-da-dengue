@@ -1,4 +1,4 @@
-import type { Andamento, Denuncia, FocoPublico, NovaDenuncia, Visita } from '../dominio/tipos'
+import type { Andamento, Denuncia, Eliminacao, FocoPublico, NovaDenuncia, Visita } from '../dominio/tipos'
 import { RepositorioLocal } from './repositorioLocal'
 
 /**
@@ -10,6 +10,9 @@ export interface Repositorio {
   registrarDenuncia(nova: NovaDenuncia): Promise<string>
   consultarProtocolo(protocolo: string): Promise<Andamento | null>
   listarFocosPublicos(): Promise<FocoPublico[]>
+  registrarEliminacao(nova: Omit<Eliminacao, 'data'>): Promise<void>
+  /** Com o local arredondado, como nos focos públicos. */
+  listarEliminacoes(): Promise<Eliminacao[]>
 
   // Somente agente
   entrar(email: string, senha: string): Promise<void>

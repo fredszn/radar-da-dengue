@@ -1,61 +1,19 @@
-import L from 'leaflet'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { Marker, useMap, useMapEvents } from 'react-leaflet'
 import { Link } from 'react-router-dom'
-import { Mapa, marcador } from '../componentes/Mapa'
-import { MUNICIPIO } from '../config'
+import { GuiaEliminacao } from '../componentes/GuiaEliminacao'
+import { IconeAjuda, IconeResolver } from '../componentes/Icones'
+import { SeletorLocal } from '../componentes/SeletorLocal'
 import { repositorio } from '../dados/repositorio'
-import { distanciaMetros } from '../dominio/geo'
 import { TIPOS, type Coordenada, type TipoFoco } from '../dominio/tipos'
 import { prepararFoto } from '../servicos/foto'
-
-const pino = marcador('pino')
-
-function PontoNoMapa({ local, aoEscolher }: { local: Coordenada | null; aoEscolher: (c: Coordenada) => void }) {
-  useMapEvents({ click: (e) => aoEscolher({ lat: e.latlng.lat, lng: e.latlng.lng }) })
-  return local && <Marker position={local} icon={pino} />
-}
-
-function BotaoGps({ aoEscolher, aoFalhar }: { aoEscolher: (c: Coordenada) => void; aoFalhar: (m: string) => void }) {
-  const mapa = useMap()
-  const [buscando, setBuscando] = useState(false)
-  function localizar() {
-    const falha = 'Não foi possível obter sua localização. Toque no mapa para marcar o ponto.'
-    if (!navigator.geolocation) return aoFalhar(falha)
-    setBuscando(true)
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        const c = { lat: coords.latitude, lng: coords.longitude }
-        setBuscando(false)
-        aoEscolher(c)
-        mapa.setView(c, 17)
-      },
-      () => {
-        setBuscando(false)
-        aoFalhar(falha)
-      },
-      { enableHighAccuracy: true, timeout: 10_000 },
-    )
-  }
-  return (
-    <button
-      type="button"
-      className="botao secundario gps"
-      // Sem isto, o Leaflet entende o clique no botão como um toque no mapa.
-      ref={(botao) => {
-        if (botao) L.DomEvent.disableClickPropagation(botao)
-      }}
-      onClick={localizar}
-      disabled={buscando}
-    >
-      {buscando ? 'Localizando…' : 'Usar minha localização'}
-    </button>
-  )
-}
 
 export function Denunciar() {
   const [tipo, setTipo] = useState<TipoFoco | null>(null)
   const [larvas, setLarvas] = useState(false)
+  /** Resposta da triagem: o morador consegue eliminar o foco sozinho? */
+  const [resolve, setResolve] = useState<boolean | null>(null)
+  const [marcarNoMapa, setMarcarNoMapa] = useState(false)
+  const [eliminado, setEliminado] = useState(false)
   const [local, setLocal] = useState<Coordenada | null>(null)
   const [foto, setFoto] = useState<string | null>(null)
   const [referencia, setReferencia] = useState('')
@@ -64,7 +22,16 @@ export function Denunciar() {
   const [enviando, setEnviando] = useState(false)
   const [protocolo, setProtocolo] = useState<string | null>(null)
 
-  const longe = local !== null && distanciaMetros(local, MUNICIPIO.centro) > MUNICIPIO.raioAvisoKm * 1000
+  const mensagemErro = erro && (
+    <p className="erro" role="alert">
+      {erro}
+    </p>
+  )
+
+  function responder(consegue: boolean) {
+    setResolve(consegue)
+    setErro('')
+  }
 
   function escolherLocal(c: Coordenada) {
     setLocal(c)
@@ -84,9 +51,25 @@ export function Denunciar() {
     e.target.value = ''
   }
 
+  async function confirmarEliminacao() {
+    if (!tipo) return
+    setEnviando(true)
+    setErro('')
+    try {
+      await repositorio.registrarEliminacao({ tipo, local })
+      setEliminado(true)
+      window.scrollTo(0, 0)
+    } catch (falha) {
+      setErro((falha as Error).message)
+    } finally {
+      setEnviando(false)
+    }
+  }
+
   async function enviar(e: FormEvent) {
     e.preventDefault()
     if (!tipo) return setErro('Escolha o tipo de foco.')
+    if (resolve) return confirmarEliminacao()
     if (!local) return setErro('Marque o local do foco no mapa.')
     setEnviando(true)
     setErro('')
@@ -127,10 +110,27 @@ export function Denunciar() {
     )
   }
 
+  if (eliminado) {
+    return (
+      <section className="estreita">
+        <h1>Foco resolvido. Obrigado!</h1>
+        <p>Você resolveu na hora, sem esperar uma visita. Verifique o local de novo toda semana.</p>
+        <div className="acoes">
+          <Link className="botao" to="/mapa">
+            Ver o mapa
+          </Link>
+          <Link className="botao secundario" to="/">
+            Voltar ao início
+          </Link>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <form className="estreita" onSubmit={enviar} noValidate>
-      <h1>Denunciar um foco</h1>
-      <p>Não informe nomes nem telefones e evite fotografar pessoas.</p>
+      <h1>Encontrei um foco</h1>
+      <p>Se for fácil, você resolve agora. Se for difícil, um agente visita o local.</p>
 
       <fieldset>
         <legend>O que você encontrou?</legend>
@@ -148,66 +148,101 @@ export function Denunciar() {
         </label>
       </fieldset>
 
-      <fieldset>
-        <legend>Onde fica?</legend>
-        <p className="dica">Toque no mapa para marcar o ponto. Só a equipe de saúde vê o local exato.</p>
-        <Mapa>
-          <PontoNoMapa local={local} aoEscolher={escolherLocal} />
-          <BotaoGps aoEscolher={escolherLocal} aoFalhar={setErro} />
-        </Mapa>
-        <p className="dica" aria-live="polite">
-          {!local
-            ? 'Nenhum ponto marcado.'
-            : longe
-              ? `Atenção: o ponto está longe de ${MUNICIPIO.nome}. Confira se é o local certo.`
-              : 'Ponto marcado. Toque em outro lugar para corrigir.'}
-        </p>
-        <label>
-          Ponto de referência (opcional)
-          <input
-            type="text"
-            value={referencia}
-            maxLength={120}
-            onChange={(e) => setReferencia(e.target.value)}
-            placeholder="Ex.: ao lado da praça"
-          />
-        </label>
-      </fieldset>
+      {tipo && (
+        <fieldset>
+          <legend>Você consegue resolver agora, sem perigo?</legend>
+          <div className="opcoes grandes">
+            <label>
+              <input type="radio" name="resolve" checked={resolve === true} onChange={() => responder(true)} />
+              <IconeResolver />
+              Eu consigo resolver
+            </label>
+            <label>
+              <input type="radio" name="resolve" checked={resolve === false} onChange={() => responder(false)} />
+              <IconeAjuda />
+              Preciso de ajuda
+            </label>
+          </div>
+        </fieldset>
+      )}
 
-      <fieldset>
-        <legend>Foto e detalhes</legend>
-        <label className="botao secundario enviar-foto">
-          {foto ? 'Trocar foto' : 'Adicionar foto'}
-          <input type="file" accept="image/*" onChange={escolherFoto} />
-        </label>
-        {foto && (
-          <div className="previa">
-            <img src={foto} alt="Prévia da foto do foco" />
-            <button type="button" className="ligacao" onClick={() => setFoto(null)}>
-              Remover foto
+      {tipo && resolve && (
+        <fieldset>
+          <legend>Como resolver: {TIPOS[tipo].nome.toLowerCase()}</legend>
+          <GuiaEliminacao tipo={tipo} />
+          {marcarNoMapa ? (
+            <SeletorLocal local={local} aoEscolher={escolherLocal} aoFalhar={setErro} />
+          ) : (
+            <button type="button" className="ligacao" onClick={() => setMarcarNoMapa(true)}>
+              Marcar o local no mapa (opcional)
+            </button>
+          )}
+          {mensagemErro}
+          <div className="acoes">
+            <button className="botao" disabled={enviando}>
+              <IconeResolver />
+              Já resolvi
+            </button>
+            <button type="button" className="botao secundario" onClick={() => responder(false)}>
+              <IconeAjuda />
+              Preciso de ajuda
             </button>
           </div>
-        )}
-        <label>
-          Descrição (opcional)
-          <textarea
-            rows={3}
-            maxLength={400}
-            value={descricao}
-            onChange={(e) => setDescricao(e.target.value)}
-            placeholder="Ex.: pneus com água no quintal"
-          />
-        </label>
-      </fieldset>
-
-      {erro && (
-        <p className="erro" role="alert">
-          {erro}
-        </p>
+        </fieldset>
       )}
-      <button className="botao" disabled={enviando}>
-        {enviando ? 'Enviando…' : 'Enviar denúncia'}
-      </button>
+
+      {tipo && resolve === false && (
+        <>
+
+          <fieldset>
+            <legend>Onde fica?</legend>
+            <p className="dica">Toque no mapa para marcar o ponto. Só a equipe de saúde vê o local exato.</p>
+            <SeletorLocal local={local} aoEscolher={escolherLocal} aoFalhar={setErro} />
+            <label>
+              Ponto de referência (opcional)
+              <input
+                type="text"
+                value={referencia}
+                maxLength={120}
+                onChange={(e) => setReferencia(e.target.value)}
+                placeholder="Ex.: ao lado da praça"
+              />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Foto e detalhes</legend>
+            <p className="dica">Não informe nomes nem telefones e evite fotografar pessoas.</p>
+            <label className="botao secundario enviar-foto">
+              {foto ? 'Trocar foto' : 'Adicionar foto'}
+              <input type="file" accept="image/*" onChange={escolherFoto} />
+            </label>
+            {foto && (
+              <div className="previa">
+                <img src={foto} alt="Prévia da foto do foco" />
+                <button type="button" className="ligacao" onClick={() => setFoto(null)}>
+                  Remover foto
+                </button>
+              </div>
+            )}
+            <label>
+              Descrição (opcional)
+              <textarea
+                rows={3}
+                maxLength={400}
+                value={descricao}
+                onChange={(e) => setDescricao(e.target.value)}
+                placeholder="Ex.: pneus com água no quintal"
+              />
+            </label>
+          </fieldset>
+
+          {mensagemErro}
+          <button className="botao" disabled={enviando}>
+            {enviando ? 'Enviando…' : 'Enviar denúncia'}
+          </button>
+        </>
+      )}
     </form>
   )
 }
