@@ -136,6 +136,19 @@ th { font-weight: 600; }
 td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .visita { display: grid; gap: 12px; }
 
+.alerta-semana { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); }
+.alerta-semana.atencao { background: var(--amarelo); border-color: var(--amarelo); }
+.alerta-semana.cuidado { background: #fdf3cf; border-color: #e8d58f; }
+.alerta-semana.calma { background: #dfeee3; border-color: #b9d3c0; }
+.alerta-semana .dica { color: inherit; }
+.alerta-titulo { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.alerta-titulo .icone { width: 44px; height: 44px; }
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.dias li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 2px; font-size: 0.8125rem; line-height: 1.2; text-align: center; background: rgb(255 255 255 / 0.55); border-radius: 6px; }
+.dias .chove { background: #fff; font-weight: 700; }
+.aviso-chuva { display: flex; align-items: center; gap: 12px; max-width: none; }
+.titulo-tarefas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-top: 12px; }
+
 @media (max-width: 800px) {
   main { padding: 20px 16px 48px; }
   .abertura { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 32px; }
@@ -145,9 +158,9 @@ td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabul
   .painel-mapa .mapa { height: 260px; }
 }
 @media (max-width: 520px) {
-  .topo { padding-bottom: 4px; }
+  .topo { padding: 12px 12px 4px; }
   nav { width: 100%; justify-content: space-between; }
-  nav a { padding: 10px 4px; }
+  nav a { padding: 10px 4px; font-size: 0.9375rem; }
   .foco-resumo { grid-template-columns: auto 1fr; }
   .foco-resumo .regua { grid-column: 1 / -1; }
 }

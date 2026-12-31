@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Marker, useMap } from 'react-leaflet'
+import { IconeChuva } from '../componentes/Icones'
 import { EnquadrarPontos, Mapa, marcador } from '../componentes/Mapa'
 import { Regua } from '../componentes/Regua'
 import { AGENTE_DEMO } from '../config'
 import { repositorio, restaurarExemplos } from '../dados/repositorio'
+import { vaiChover, type Clima } from '../dominio/alerta'
 import { calcularIndicadores } from '../dominio/indicadores'
 import { calcularPrioridade, NOMES_NIVEL, ordenarPorPrioridade, type Prioridade } from '../dominio/prioridade'
 import { estaPendente, NOMES_STATUS, TIPOS, type Coordenada, type Denuncia, type Visita } from '../dominio/tipos'
 import { formatarData } from '../formato'
-import { buscarChuva } from '../servicos/chuva'
-import { textoChuva } from './MapaPublico'
+import { buscarClima } from '../servicos/clima'
 
 /** Em "Outro", mostra o que o morador escreveu. */
 const tituloDe = (d: Denuncia) =>
@@ -74,7 +75,8 @@ function Entrada({ aoEntrar }: { aoEntrar: () => void }) {
 function Painel({ aoSair }: { aoSair: () => void }) {
   const [denuncias, setDenuncias] = useState<Denuncia[]>([])
   const [porMoradores, setPorMoradores] = useState(0)
-  const [chuva, setChuva] = useState<number | null>(null)
+  const [clima, setClima] = useState<Clima | null>(null)
+  const chuva = clima?.recenteMm ?? null
   const [carregando, setCarregando] = useState(true)
   const [aba, setAba] = useState<'pendentes' | 'encerradas'>('pendentes')
   const [selecionada, setSelecionada] = useState<string | null>(null)
@@ -85,7 +87,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
   }, [])
 
   useEffect(() => {
-    Promise.all([atualizar(), buscarChuva().then(setChuva)]).then(() => setCarregando(false))
+    Promise.all([atualizar(), buscarClima().then(setClima)]).then(() => setCarregando(false))
     // Ao voltar para esta aba, busca as denúncias novas.
     window.addEventListener('focus', atualizar)
     return () => window.removeEventListener('focus', atualizar)
@@ -163,6 +165,8 @@ function Painel({ aoSair }: { aoSair: () => void }) {
         </div>
       </dl>
 
+      <AvisoDeChuva clima={clima} fila={fila} />
+
       <div className="painel">
         <div className="painel-mapa">
           <Mapa>
@@ -179,7 +183,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
             <EnquadrarPontos pontos={fila.map((d) => d.local)} />
             <Centralizar local={foco?.local} />
           </Mapa>
-          <p className="dica">{textoChuva(chuva)}. Os números seguem a ordem da lista.</p>
+          <p className="dica">Os números seguem a ordem da lista.</p>
         </div>
 
         <div>
@@ -226,6 +230,24 @@ function Painel({ aoSair }: { aoSair: () => void }) {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Sugere antecipar visitas quando há chuva prevista e focos que enchem com ela. */
+function AvisoDeChuva({ clima, fila }: { clima: Clima | null; fila: Item[] }) {
+  const dias = clima?.previsao.filter(vaiChover).length ?? 0
+  const expostos = fila.filter((d) => TIPOS[d.tipo].dependeDeChuva).length
+  if (dias === 0 || expostos === 0) return null
+  return (
+    <p className="alerta aviso-chuva">
+      <IconeChuva />
+      <span>
+        <strong>Deve chover em {dias} dos próximos 7 dias.</strong>{' '}
+        {expostos === 1
+          ? '1 foco pendente enche com a chuva. Se puder, antecipe a visita.'
+          : `${expostos} focos pendentes enchem com a chuva. Se puder, antecipe essas visitas.`}
+      </span>
+    </p>
   )
 }
 

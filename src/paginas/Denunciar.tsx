@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { GuiaEliminacao } from '../componentes/GuiaEliminacao'
 import { IconeAjuda, IconeResolver } from '../componentes/Icones'
 import { SeletorLocal } from '../componentes/SeletorLocal'
@@ -8,10 +8,11 @@ import { TIPOS, type Coordenada, type TipoFoco } from '../dominio/tipos'
 import { prepararFoto } from '../servicos/foto'
 
 export function Denunciar() {
+  const { state } = useLocation()
   const [tipo, setTipo] = useState<TipoFoco | null>(null)
   const [larvas, setLarvas] = useState(false)
-  /** Resposta da triagem: o morador consegue eliminar o foco sozinho? */
-  const [resolve, setResolve] = useState<boolean | null>(null)
+  /** Resposta da triagem. Já vem como "preciso de ajuda" quando a pessoa pediu ajuda no alerta. */
+  const [resolve, setResolve] = useState<boolean | null>(state?.precisaDeAjuda ? false : null)
   const [marcarNoMapa, setMarcarNoMapa] = useState(false)
   const [eliminado, setEliminado] = useState(false)
   const [local, setLocal] = useState<Coordenada | null>(null)

@@ -5,7 +5,7 @@ import { repositorio } from '../dados/repositorio'
 import { LADO_CELULA } from '../dominio/geo'
 import { calcularPrioridade, NOMES_NIVEL, textoPrazo, type Prioridade } from '../dominio/prioridade'
 import type { Coordenada, Eliminacao, FocoPublico } from '../dominio/tipos'
-import { buscarChuva } from '../servicos/chuva'
+import { buscarClima } from '../servicos/clima'
 
 const CORES = { alta: '#b3261e', media: '#b86e00', baixa: '#2b6c8f' }
 
@@ -58,19 +58,17 @@ function limites({ lat, lng }: Coordenada): [[number, number], [number, number]]
 export function MapaPublico() {
   const [areas, setAreas] = useState<Area[] | null>(null)
   const [eliminacoes, setEliminacoes] = useState<Eliminacao[]>([])
-  const [chuva, setChuva] = useState<number | null>(null)
 
   useEffect(() => {
     let atual = true
     Promise.all([
       repositorio.listarFocosPublicos(),
       repositorio.listarEliminacoes(),
-      buscarChuva(),
-    ]).then(([focos, feitas, mm]) => {
+      buscarClima(),
+    ]).then(([focos, feitas, clima]) => {
       if (!atual) return
-      setChuva(mm)
       setEliminacoes(feitas)
-      setAreas(agruparPorArea(focos, mm))
+      setAreas(agruparPorArea(focos, clima?.recenteMm ?? null))
     })
     return () => {
       atual = false
@@ -93,7 +91,6 @@ export function MapaPublico() {
         <li>
           <i className="vazado" /> Eliminado por moradores
         </li>
-        <li>{textoChuva(chuva, areas === null)}</li>
       </ul>
       <Mapa className="grande">
         <EnquadrarPontos pontos={areas?.map((a) => a.foco.local) ?? []} />
@@ -128,10 +125,4 @@ export function MapaPublico() {
       {areas?.length === 0 && <p>Nenhum foco pendente no momento.</p>}
     </section>
   )
-}
-
-export function textoChuva(chuva: number | null, carregando = false) {
-  if (carregando) return 'Consultando a chuva…'
-  if (chuva === null) return 'Chuva: dado indisponível agora'
-  return `Chuva em 7 dias: ${chuva.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mm`
 }
