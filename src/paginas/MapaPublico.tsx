@@ -4,7 +4,7 @@ import { EnquadrarPontos, Mapa } from '../componentes/Mapa'
 import { repositorio } from '../dados/repositorio'
 import { LADO_CELULA } from '../dominio/geo'
 import { calcularPrioridade, NOMES_NIVEL, textoPrazo, type Prioridade } from '../dominio/prioridade'
-import type { FocoPublico } from '../dominio/tipos'
+import type { Coordenada, Eliminacao, FocoPublico } from '../dominio/tipos'
 import { buscarChuva } from '../servicos/chuva'
 
 const CORES = { alta: '#b3261e', media: '#b86e00', baixa: '#2b6c8f' }
@@ -20,7 +20,7 @@ function agruparPorArea(focos: FocoPublico[], chuva: number | null): Area[] {
   const areas = new Map<string, Area>()
   const agora = new Date()
   for (const foco of focos) {
-    const chave = `${foco.local.lat},${foco.local.lng}`
+    const chave = chaveDe(foco.local)
     const prioridade = calcularPrioridade(foco, focos, chuva, agora)
     const area = areas.get(chave)
     if (!area) areas.set(chave, { foco, quantidade: 1, pior: prioridade })
@@ -32,15 +32,44 @@ function agruparPorArea(focos: FocoPublico[], chuva: number | null): Area[] {
   return [...areas.values()]
 }
 
+/** Áreas onde moradores eliminaram focos e não há nada pendente. */
+function areasEliminadas(eliminacoes: Eliminacao[], pendentes: Area[]) {
+  const ocupadas = new Set(pendentes.map((a) => chaveDe(a.foco.local)))
+  const areas = new Map<string, { local: Coordenada; quantidade: number }>()
+  for (const { local } of eliminacoes) {
+    if (!local || ocupadas.has(chaveDe(local))) continue
+    const area = areas.get(chaveDe(local))
+    if (area) area.quantidade++
+    else areas.set(chaveDe(local), { local, quantidade: 1 })
+  }
+  return [...areas.values()]
+}
+
+const chaveDe = ({ lat, lng }: Coordenada) => `${lat},${lng}`
+
+function limites({ lat, lng }: Coordenada): [[number, number], [number, number]] {
+  const meio = LADO_CELULA / 2
+  return [
+    [lat - meio, lng - meio],
+    [lat + meio, lng + meio],
+  ]
+}
+
 export function MapaPublico() {
   const [areas, setAreas] = useState<Area[] | null>(null)
+  const [eliminacoes, setEliminacoes] = useState<Eliminacao[]>([])
   const [chuva, setChuva] = useState<number | null>(null)
 
   useEffect(() => {
     let atual = true
-    Promise.all([repositorio.listarFocosPublicos(), buscarChuva()]).then(([focos, mm]) => {
+    Promise.all([
+      repositorio.listarFocosPublicos(),
+      repositorio.listarEliminacoes(),
+      buscarChuva(),
+    ]).then(([focos, feitas, mm]) => {
       if (!atual) return
       setChuva(mm)
+      setEliminacoes(feitas)
       setAreas(agruparPorArea(focos, mm))
     })
     return () => {
@@ -48,7 +77,6 @@ export function MapaPublico() {
     }
   }, [])
 
-  const meio = LADO_CELULA / 2
   return (
     <section>
       <h1>Mapa de risco</h1>
@@ -62,31 +90,40 @@ export function MapaPublico() {
             <i style={{ background: CORES[n] }} /> {NOMES_NIVEL[n]}
           </li>
         ))}
+        <li>
+          <i className="vazado" /> Eliminado por moradores
+        </li>
         <li>{textoChuva(chuva, areas === null)}</li>
       </ul>
       <Mapa className="grande">
         <EnquadrarPontos pontos={areas?.map((a) => a.foco.local) ?? []} />
-        {areas?.map(({ foco, quantidade, pior }) => {
-          const { lat, lng } = foco.local
-          return (
+        {areas &&
+          areasEliminadas(eliminacoes, areas).map(({ local, quantidade }) => (
             <Rectangle
-              key={`${lat},${lng}`}
-              bounds={[
-                [lat - meio, lng - meio],
-                [lat + meio, lng + meio],
-              ]}
-              pathOptions={{ color: CORES[pior.nivel], weight: 2, fillOpacity: 0.4 }}
+              key={chaveDe(local)}
+              bounds={limites(local)}
+              pathOptions={{ color: '#2f6b3a', weight: 2, dashArray: '5 4', fillOpacity: 0.08 }}
             >
               <Popup>
-                <strong>Prioridade {NOMES_NIVEL[pior.nivel].toLowerCase()}</strong>
-                <br />
-                {quantidade} {quantidade === 1 ? 'foco pendente' : 'focos pendentes'}
-                <br />
-                {textoPrazo(pior.prazo)}
+                {quantidade === 1 ? '1 foco eliminado por morador' : `${quantidade} focos eliminados por moradores`}
               </Popup>
             </Rectangle>
-          )
-        })}
+          ))}
+        {areas?.map(({ foco, quantidade, pior }) => (
+          <Rectangle
+            key={chaveDe(foco.local)}
+            bounds={limites(foco.local)}
+            pathOptions={{ color: CORES[pior.nivel], weight: 2, fillOpacity: 0.4 }}
+          >
+            <Popup>
+              <strong>Prioridade {NOMES_NIVEL[pior.nivel].toLowerCase()}</strong>
+              <br />
+              {quantidade} {quantidade === 1 ? 'foco pendente' : 'focos pendentes'}
+              <br />
+              {textoPrazo(pior.prazo)}
+            </Popup>
+          </Rectangle>
+        ))}
       </Mapa>
       {areas?.length === 0 && <p>Nenhum foco pendente no momento.</p>}
     </section>

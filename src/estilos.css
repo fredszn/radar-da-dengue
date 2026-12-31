@@ -100,6 +100,7 @@ input[type='radio'], input[type='checkbox'] { width: 18px; height: 18px; margin:
 .legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
 .legenda li { display: flex; align-items: center; gap: 8px; }
 .legenda i { width: 16px; height: 16px; border-radius: 3px; }
+.legenda .vazado { background: #fff; border: 2px dashed #2f6b3a; }
 
 .cartao { padding: 16px; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; }
 article.cartao { display: grid; gap: 14px; padding: 20px; }
