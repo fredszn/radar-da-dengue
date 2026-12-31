@@ -22,7 +22,7 @@ export function App() {
           <span>
             Radar da Dengue
             <small>
-              {MUNICIPIO.nome}-{MUNICIPIO.uf}
+              Projeto-piloto em {MUNICIPIO.nome}-{MUNICIPIO.uf}
             </small>
           </span>
         </Link>
