@@ -8,12 +8,14 @@ Protótipo de web app para denunciar focos do *Aedes aegypti* em Piripiri-PI e a
 
 ## Triagem: resolver ou pedir visita
 
-Muitos focos são simples, e esperar um agente seria pior do que resolver na hora. Por isso, o app pergunta primeiro: **você consegue eliminar este foco agora, com segurança?**
+Muitos focos são simples, e esperar um agente seria pior do que resolver na hora. Por isso, o app pergunta primeiro: **você consegue resolver agora, sem perigo?**
 
-- **Sim:** mostra o passo a passo para aquele tipo de foco. O morador confirma, e o foco nem entra na fila.
-- **Não:** vira denúncia com protocolo e entra na fila priorizada do agente.
+- **Eu consigo resolver:** mostra o passo a passo para aquele tipo de foco. O morador confirma, e o foco nem entra na fila.
+- **Preciso de ajuda:** vira denúncia com protocolo e entra na fila priorizada do agente.
 
-As orientações se baseiam na [cartilha do Ministério da Saúde](https://www.gov.br/saude/pt-br/campanhas-da-saude/2022/combate-ao-mosquito-aedes-aegypti/acesse-as-pecas/cartilha-combate-ao-mosquito.pdf), nas [8 dicas](https://agenciagov.ebc.com.br/noticias/202412/confira-8-dicas-para-prevenir-os-focos-do-mosquito-com-apenas-10-minutos-por-semana) e nos [10 passos](https://agenciagov.ebc.com.br/noticias/202402/confira-10-passos-para-eliminar-focos-do-mosquito-da-dengue) do Ministério e no [material da Fiocruz](https://www.ioc.fiocruz.br/dengue/folder.pdf). Os avisos de quando pedir a visita são cuidados definidos por este projeto.
+As orientações se baseiam na [cartilha do Ministério da Saúde](https://www.gov.br/saude/pt-br/campanhas-da-saude/2022/combate-ao-mosquito-aedes-aegypti/acesse-as-pecas/cartilha-combate-ao-mosquito.pdf), nas [8 dicas](https://agenciagov.ebc.com.br/noticias/202412/confira-8-dicas-para-prevenir-os-focos-do-mosquito-com-apenas-10-minutos-por-semana) e nos [10 passos](https://agenciagov.ebc.com.br/noticias/202402/confira-10-passos-para-eliminar-focos-do-mosquito-da-dengue) do Ministério e no [material da Fiocruz](https://www.ioc.fiocruz.br/dengue/folder.pdf). Os avisos de quando pedir ajuda são cuidados definidos por este projeto.
+
+As duas respostas têm ícone e evitam "sim" e "não", para não depender de vírgula nem de leitura fluente.
 
 ## Como executar
 
