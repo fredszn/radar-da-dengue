@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { MUNICIPIO } from './config'
+import { Inicio } from './paginas/Inicio'
 
 export function App() {
   const { pathname } = useLocation()
@@ -22,7 +23,12 @@ export function App() {
           </span>
         </Link>
       </header>
-      <main />
+      <main>
+        <Routes>
+          <Route path="/" element={<Inicio />} />
+          <Route path="*" element={<Inicio />} />
+        </Routes>
+      </main>
       <footer>
         Projeto individual do IFPI. Chuva: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Ciclo do
         mosquito: <a href="https://www.ioc.fiocruz.br/dengue/folder.pdf">Fiocruz</a>.
