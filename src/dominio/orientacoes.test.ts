@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest'
-import { ORIENTACOES } from './orientacoes'
-import { TIPOS, type TipoFoco } from './tipos'
+import { ORIENTACOES, type TipoComGuia } from './orientacoes'
+import { TIPOS } from './tipos'
 
-it('todo tipo de foco tem passos, limite de segurança e fonte com link', () => {
-  for (const tipo of Object.keys(TIPOS) as TipoFoco[]) {
+it('todo tipo conhecido tem passos, limite de segurança e fonte com link', () => {
+  const tipos = Object.keys(TIPOS).filter((t) => t !== 'outro') as TipoComGuia[]
+  for (const tipo of tipos) {
     const o = ORIENTACOES[tipo]
     expect(o.passos.length).toBeGreaterThan(0)
     expect(o.pedirVisitaSe).not.toBe('')

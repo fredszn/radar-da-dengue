@@ -1,8 +1,7 @@
-import { ORIENTACOES } from '../dominio/orientacoes'
-import type { TipoFoco } from '../dominio/tipos'
+import { ORIENTACOES, type TipoComGuia } from '../dominio/orientacoes'
 
 /** Passo a passo para o morador eliminar um foco simples. */
-export function GuiaEliminacao({ tipo }: { tipo: TipoFoco }) {
+export function GuiaEliminacao({ tipo }: { tipo: TipoComGuia }) {
   const { passos, pedirVisitaSe, fontes } = ORIENTACOES[tipo]
   return (
     <>

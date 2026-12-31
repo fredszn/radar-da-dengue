@@ -28,6 +28,14 @@ export function Denunciar() {
     </p>
   )
 
+  /** "Outro" pula a triagem: sem saber o que é, não há passo a passo para mostrar. */
+  function escolherTipo(novo: TipoFoco) {
+    if (novo === 'outro') setResolve(false)
+    else if (tipo === 'outro') setResolve(null)
+    setTipo(novo)
+    setErro('')
+  }
+
   function responder(consegue: boolean) {
     setResolve(consegue)
     setErro('')
@@ -137,18 +145,31 @@ export function Denunciar() {
         <div className="opcoes">
           {(Object.keys(TIPOS) as TipoFoco[]).map((t) => (
             <label key={t}>
-              <input type="radio" name="tipo" checked={tipo === t} onChange={() => setTipo(t)} />
+              <input type="radio" name="tipo" checked={tipo === t} onChange={() => escolherTipo(t)} />
               {TIPOS[t].nome}
             </label>
           ))}
         </div>
+        {tipo === 'outro' && (
+          <label>
+            O que é? Escreva com poucas palavras (opcional)
+            <input
+              type="text"
+              maxLength={80}
+              value={descricao}
+              onChange={(e) => setDescricao(e.target.value)}
+              placeholder="Ex.: piscina suja"
+            />
+            <small>Não escreva nomes nem telefones.</small>
+          </label>
+        )}
         <label className="marcar">
           <input type="checkbox" checked={larvas} onChange={(e) => setLarvas(e.target.checked)} />
           Vi larvas se mexendo na água
         </label>
       </fieldset>
 
-      {tipo && (
+      {tipo && tipo !== 'outro' && (
         <fieldset>
           <legend>É fácil para você resolver?</legend>
           <div className="opcoes grandes">
@@ -166,7 +187,7 @@ export function Denunciar() {
         </fieldset>
       )}
 
-      {tipo && resolve && (
+      {tipo && tipo !== 'outro' && resolve && (
         <fieldset>
           <legend>Como resolver: {TIPOS[tipo].nome.toLowerCase()}</legend>
           <GuiaEliminacao tipo={tipo} />
@@ -225,16 +246,18 @@ export function Denunciar() {
                 </button>
               </div>
             )}
-            <label>
-              Descrição (opcional)
-              <textarea
-                rows={3}
-                maxLength={400}
-                value={descricao}
-                onChange={(e) => setDescricao(e.target.value)}
-                placeholder="Ex.: pneus com água no quintal"
-              />
-            </label>
+            {tipo !== 'outro' && (
+              <label>
+                Descrição (opcional)
+                <textarea
+                  rows={3}
+                  maxLength={400}
+                  value={descricao}
+                  onChange={(e) => setDescricao(e.target.value)}
+                  placeholder="Ex.: pneus com água no quintal"
+                />
+              </label>
+            )}
           </fieldset>
 
           {mensagemErro}

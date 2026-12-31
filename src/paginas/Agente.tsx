@@ -11,6 +11,10 @@ import { formatarData } from '../formato'
 import { buscarChuva } from '../servicos/chuva'
 import { textoChuva } from './MapaPublico'
 
+/** Em "Outro", mostra o que o morador escreveu. */
+const tituloDe = (d: Denuncia) =>
+  d.tipo === 'outro' && d.descricao ? `Outro: ${d.descricao}` : TIPOS[d.tipo].nome
+
 type Item = Denuncia & { prioridade: Prioridade }
 
 export function Agente() {
@@ -167,7 +171,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
                 key={d.id}
                 position={d.local}
                 icon={marcador(`nivel-${d.prioridade.nivel} ${d.id === selecionada ? 'ativo' : ''}`, String(i + 1))}
-                title={`${i + 1}. ${TIPOS[d.tipo].nome}`}
+                title={`${i + 1}. ${tituloDe(d)}`}
                 zIndexOffset={(d.id === selecionada ? 100 : 0) * 1000 + (fila.length - i) * 1000}
                 eventHandlers={{ click: () => selecionarNoMapa(d.id) }}
               />
@@ -208,7 +212,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
                 const fim = d.visitas.at(-1)!
                 return (
                   <li key={d.id} className="cartao">
-                    <strong>{TIPOS[d.tipo].nome}</strong> <small>{d.protocolo}</small>
+                    <strong>{tituloDe(d)}</strong> <small>{d.protocolo}</small>
                     <p>
                       {NOMES_STATUS[d.status]} em {formatarData(fim.data)}
                       {fim.observacao && `. ${fim.observacao}`}
@@ -248,7 +252,7 @@ function ItemFila({ item: d, posicao, aberto, aoAlternar, aoRegistrar }: PropsIt
       <button className="foco-resumo" aria-expanded={aberto} onClick={aoAlternar}>
         <span className={`marcador nivel-${nivel}`}>{posicao}</span>
         <span className="foco-titulo">
-          <strong>{TIPOS[d.tipo].nome}</strong>
+          <strong>{tituloDe(d)}</strong>
           <small>
             Prioridade {NOMES_NIVEL[nivel].toLowerCase()}, {total} de 100
             {d.larvas && ', com larvas'}
