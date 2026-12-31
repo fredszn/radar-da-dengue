@@ -62,7 +62,7 @@ export function AlertaSemana() {
 
       <div className="acoes">
         <Link className="botao" to="/denunciar">
-          Denunciar água parada
+          Denunciar foco de dengue
         </Link>
         <Link className="botao secundario" to="/denunciar" state={{ precisaDeAjuda: true }}>
           <IconeAjuda />

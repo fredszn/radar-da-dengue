@@ -9,7 +9,7 @@ export function Inicio() {
         <p>Viu água parada em {MUNICIPIO.nome}? Conte aqui. Não precisa dizer seu nome.</p>
         <div className="acoes">
           <Link className="botao" to="/denunciar">
-            Denunciar água parada
+            Denunciar foco de dengue
           </Link>
           <Link className="botao secundario" to="/acompanhar">
             Acompanhar denúncia
