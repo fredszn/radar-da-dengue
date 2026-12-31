@@ -88,9 +88,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
 
   useEffect(() => {
     Promise.all([atualizar(), buscarClima().then(setClima)]).then(() => setCarregando(false))
-    // Ao voltar para esta aba, busca as denúncias novas.
-    window.addEventListener('focus', atualizar)
-    return () => window.removeEventListener('focus', atualizar)
+    return repositorio.aoMudar(atualizar)
   }, [atualizar])
 
   const { fila, encerradas, indicadores } = useMemo(() => {

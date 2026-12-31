@@ -17,9 +17,12 @@ export function Acompanhar() {
     setResultado(undefined)
     if (!protocolo) return
     let atual = true
-    repositorio.consultarProtocolo(protocolo).then((r) => atual && setResultado(r))
+    const consultar = () => repositorio.consultarProtocolo(protocolo).then((r) => atual && setResultado(r))
+    consultar()
+    const cancelar = repositorio.aoMudar(consultar)
     return () => {
       atual = false
+      cancelar()
     }
   }, [protocolo])
 

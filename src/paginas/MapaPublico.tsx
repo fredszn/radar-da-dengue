@@ -61,17 +61,21 @@ export function MapaPublico() {
 
   useEffect(() => {
     let atual = true
-    Promise.all([
-      repositorio.listarFocosPublicos(),
-      repositorio.listarEliminacoes(),
-      buscarClima(),
-    ]).then(([focos, feitas, clima]) => {
-      if (!atual) return
-      setEliminacoes(feitas)
-      setAreas(agruparPorArea(focos, clima?.recenteMm ?? null))
-    })
+    const carregar = () =>
+      Promise.all([
+        repositorio.listarFocosPublicos(),
+        repositorio.listarEliminacoes(),
+        buscarClima(),
+      ]).then(([focos, feitas, clima]) => {
+        if (!atual) return
+        setEliminacoes(feitas)
+        setAreas(agruparPorArea(focos, clima?.recenteMm ?? null))
+      })
+    carregar()
+    const cancelar = repositorio.aoMudar(carregar)
     return () => {
       atual = false
+      cancelar()
     }
   }, [])
 
