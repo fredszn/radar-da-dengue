@@ -6,14 +6,15 @@ export function GuiaEliminacao({ tipo }: { tipo: TipoFoco }) {
   const { passos, pedirVisitaSe, fontes } = ORIENTACOES[tipo]
   return (
     <>
+      {/* Antes dos passos: a segurança vem primeiro. */}
+      <p className="alerta">
+        <strong>Peça ajuda se</strong> {pedirVisitaSe}
+      </p>
       <ol className="guia">
         {passos.map((passo) => (
           <li key={passo}>{passo}</li>
         ))}
       </ol>
-      <p className="alerta">
-        <strong>Peça ajuda se</strong> {pedirVisitaSe}
-      </p>
       <p className="dica">
         Fontes:{' '}
         {fontes.map((f, i) => (
