@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { GuiaEliminacao } from '../componentes/GuiaEliminacao'
+import { IconeAjuda, IconeResolver } from '../componentes/Icones'
 import { SeletorLocal } from '../componentes/SeletorLocal'
 import { repositorio } from '../dados/repositorio'
 import { TIPOS, type Coordenada, type TipoFoco } from '../dominio/tipos'
@@ -112,7 +113,7 @@ export function Denunciar() {
   if (eliminado) {
     return (
       <section className="estreita">
-        <h1>Foco eliminado. Obrigado!</h1>
+        <h1>Foco resolvido. Obrigado!</h1>
         <p>Você resolveu na hora, sem esperar uma visita. Verifique o local de novo toda semana.</p>
         <div className="acoes">
           <Link className="botao" to="/mapa">
@@ -129,7 +130,7 @@ export function Denunciar() {
   return (
     <form className="estreita" onSubmit={enviar} noValidate>
       <h1>Encontrei um foco</h1>
-      <p>Se for simples, você resolve agora. Se não, pedimos a visita de um agente.</p>
+      <p>Se for fácil, você resolve agora. Se for difícil, um agente visita o local.</p>
 
       <fieldset>
         <legend>O que você encontrou?</legend>
@@ -149,15 +150,17 @@ export function Denunciar() {
 
       {tipo && (
         <fieldset>
-          <legend>Você consegue eliminar este foco agora, com segurança?</legend>
-          <div className="opcoes">
+          <legend>Você consegue resolver agora, sem perigo?</legend>
+          <div className="opcoes grandes">
             <label>
               <input type="radio" name="resolve" checked={resolve === true} onChange={() => responder(true)} />
-              Sim, eu consigo
+              <IconeResolver />
+              Eu consigo resolver
             </label>
             <label>
               <input type="radio" name="resolve" checked={resolve === false} onChange={() => responder(false)} />
-              Não, preciso de ajuda
+              <IconeAjuda />
+              Preciso de ajuda
             </label>
           </div>
         </fieldset>
@@ -165,7 +168,7 @@ export function Denunciar() {
 
       {tipo && resolve && (
         <fieldset>
-          <legend>Como eliminar: {TIPOS[tipo].nome.toLowerCase()}</legend>
+          <legend>Como resolver: {TIPOS[tipo].nome.toLowerCase()}</legend>
           <GuiaEliminacao tipo={tipo} />
           {marcarNoMapa ? (
             <SeletorLocal local={local} aoEscolher={escolherLocal} aoFalhar={setErro} />
@@ -177,10 +180,12 @@ export function Denunciar() {
           {mensagemErro}
           <div className="acoes">
             <button className="botao" disabled={enviando}>
-              Já eliminei o foco
+              <IconeResolver />
+              Já resolvi
             </button>
             <button type="button" className="botao secundario" onClick={() => responder(false)}>
-              Não consegui, pedir visita
+              <IconeAjuda />
+              Preciso de ajuda
             </button>
           </div>
         </fieldset>

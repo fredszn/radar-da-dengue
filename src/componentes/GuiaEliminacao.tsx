@@ -12,7 +12,7 @@ export function GuiaEliminacao({ tipo }: { tipo: TipoFoco }) {
         ))}
       </ol>
       <p className="alerta">
-        <strong>Peça a visita se</strong> {pedirVisitaSe}
+        <strong>Peça ajuda se</strong> {pedirVisitaSe}
       </p>
       <p className="dica">
         Fontes:{' '}

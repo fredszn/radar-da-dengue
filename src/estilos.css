@@ -72,6 +72,10 @@ input[type='text'], input[type='email'], input[type='password'], textarea { widt
 .opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
 .opcoes label, .marcar { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; font-weight: 500; border: 1.5px solid var(--linha); border-radius: 6px; cursor: pointer; }
 .opcoes label:has(:checked), .marcar:has(:checked) { border-color: var(--tinta); background: #fdf3cf; }
+.opcoes.grandes { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.opcoes.grandes label { min-height: 72px; font-size: 1.125rem; font-weight: 650; }
+.icone { width: 28px; height: 28px; flex: none; }
+.botao .icone { width: 22px; height: 22px; margin-right: 8px; }
 .opcoes label:has(:focus-visible) { outline: 3px solid var(--baixa); outline-offset: 2px; }
 input[type='radio'], input[type='checkbox'] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--tinta); }
 .enviar-foto { position: relative; justify-self: start; }
