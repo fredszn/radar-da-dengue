@@ -8,7 +8,7 @@ import { Inicio } from './paginas/Inicio'
 import { MapaPublico } from './paginas/MapaPublico'
 
 export function App() {
-  const { pathname } = useLocation()
+  const { pathname, key } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
@@ -36,7 +36,8 @@ export function App() {
       <main>
         <Routes>
           <Route path="/" element={<Inicio />} />
-          <Route path="/denunciar" element={<Denunciar />} />
+          {/* A key muda a cada clique no menu e recomeça o formulário. */}
+          <Route path="/denunciar" element={<Denunciar key={key} />} />
           <Route path="/acompanhar/:protocolo?" element={<Acompanhar />} />
           <Route path="/mapa" element={<MapaPublico />} />
           <Route path="/agente" element={<Agente />} />
