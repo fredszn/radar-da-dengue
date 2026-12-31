@@ -20,7 +20,7 @@ const EXEMPLOS: Exemplo[] = [
   { tipo: 'caixa', larvas: true, dias: 3.6, norte: -480, leste: -310, descricao: "Caixa d'água sem tampa." },
   { tipo: 'caixa', dias: 1.2, norte: -900, leste: 420, descricao: 'Tambor destampado na calçada.' },
   { tipo: 'pneu', dias: 9.5, norte: 180, leste: -760, descricao: 'Pneus velhos perto de uma oficina.' },
-  { tipo: 'vaso', dias: 0.6, norte: -140, leste: 260, descricao: 'Pratinhos de planta com água.' },
+  { tipo: 'vaso', dias: 0.6, norte: -140, leste: 260, descricao: 'Vasos com água em imóvel fechado.' },
   { tipo: 'calha', dias: 5.2, norte: 980, leste: -240, descricao: 'Calha entupida em imóvel fechado.', visita: { resultado: 'retorno', dias: 2, observacao: 'Imóvel fechado. Voltar pela manhã.' } },
   { tipo: 'lixo', dias: 2.0, norte: -620, leste: 930, descricao: 'Lixo acumulado depois da chuva.' },
   { tipo: 'pneu', dias: 8, norte: 300, leste: 220, descricao: 'Pneu usado como balanço.', visita: { resultado: 'resolvida', dias: 5, observacao: 'Pneu recolhido.' } },
