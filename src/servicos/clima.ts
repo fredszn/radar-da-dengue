@@ -1,17 +1,5 @@
 import { MUNICIPIO } from '../config'
-
-export interface DiaPrevisto {
-  /** AAAA-MM-DD, no fuso do município. */
-  data: string
-  mm: number
-}
-
-export interface Clima {
-  /** Chuva dos últimos 7 dias, contando hoje. */
-  recenteMm: number
-  /** Hoje e os 6 dias seguintes. */
-  previsao: DiaPrevisto[]
-}
+import type { Clima, DiaPrevisto } from '../dominio/alerta'
 
 export interface RespostaClima {
   daily?: { time?: string[]; precipitation_sum?: (number | null)[] }

@@ -4,11 +4,12 @@ import { EnquadrarPontos, Mapa, marcador } from '../componentes/Mapa'
 import { Regua } from '../componentes/Regua'
 import { AGENTE_DEMO } from '../config'
 import { repositorio, restaurarExemplos } from '../dados/repositorio'
+import type { Clima } from '../dominio/alerta'
 import { calcularIndicadores } from '../dominio/indicadores'
 import { calcularPrioridade, NOMES_NIVEL, ordenarPorPrioridade, type Prioridade } from '../dominio/prioridade'
 import { estaPendente, NOMES_STATUS, TIPOS, type Coordenada, type Denuncia, type Visita } from '../dominio/tipos'
 import { formatarData } from '../formato'
-import { buscarClima, type Clima } from '../servicos/clima'
+import { buscarClima } from '../servicos/clima'
 
 /** Em "Outro", mostra o que o morador escreveu. */
 const tituloDe = (d: Denuncia) =>
