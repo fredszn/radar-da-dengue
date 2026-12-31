@@ -4,6 +4,7 @@ import { MUNICIPIO } from './config'
 import { Acompanhar } from './paginas/Acompanhar'
 import { Denunciar } from './paginas/Denunciar'
 import { Inicio } from './paginas/Inicio'
+import { MapaPublico } from './paginas/MapaPublico'
 
 export function App() {
   const { pathname } = useLocation()
@@ -27,6 +28,7 @@ export function App() {
         <nav aria-label="Principal">
           <NavLink to="/denunciar">Denunciar</NavLink>
           <NavLink to="/acompanhar">Acompanhar</NavLink>
+          <NavLink to="/mapa">Mapa</NavLink>
         </nav>
       </header>
       <main>
@@ -34,6 +36,7 @@ export function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/denunciar" element={<Denunciar />} />
           <Route path="/acompanhar/:protocolo?" element={<Acompanhar />} />
+          <Route path="/mapa" element={<MapaPublico />} />
           <Route path="*" element={<Inicio />} />
         </Routes>
       </main>
