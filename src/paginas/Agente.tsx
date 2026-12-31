@@ -9,7 +9,6 @@ import { calcularPrioridade, NOMES_NIVEL, ordenarPorPrioridade, type Prioridade 
 import { estaPendente, NOMES_STATUS, TIPOS, type Coordenada, type Denuncia, type Visita } from '../dominio/tipos'
 import { formatarData } from '../formato'
 import { buscarClima, type Clima } from '../servicos/clima'
-import { textoChuva } from './MapaPublico'
 
 /** Em "Outro", mostra o que o morador escreveu. */
 const tituloDe = (d: Denuncia) =>
@@ -180,7 +179,7 @@ function Painel({ aoSair }: { aoSair: () => void }) {
             <EnquadrarPontos pontos={fila.map((d) => d.local)} />
             <Centralizar local={foco?.local} />
           </Mapa>
-          <p className="dica">{textoChuva(chuva)}. Os números seguem a ordem da lista.</p>
+          <p className="dica">Os números seguem a ordem da lista.</p>
         </div>
 
         <div>

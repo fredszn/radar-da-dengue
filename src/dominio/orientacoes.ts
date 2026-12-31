@@ -1,6 +1,6 @@
 import type { TipoFoco } from './tipos'
 
-interface Fonte {
+export interface Fonte {
   nome: string
   link: string
 }
@@ -12,11 +12,11 @@ export interface Orientacao {
   fontes: Fonte[]
 }
 
-const CARTILHA: Fonte = {
+export const CARTILHA: Fonte = {
   nome: 'Cartilha do Ministério da Saúde',
   link: 'https://www.gov.br/saude/pt-br/campanhas-da-saude/2022/combate-ao-mosquito-aedes-aegypti/acesse-as-pecas/cartilha-combate-ao-mosquito.pdf',
 }
-const DICAS_2024: Fonte = {
+export const DICAS_2024: Fonte = {
   nome: 'Ministério da Saúde, 8 dicas',
   link: 'https://agenciagov.ebc.com.br/noticias/202412/confira-8-dicas-para-prevenir-os-focos-do-mosquito-com-apenas-10-minutos-por-semana',
 }

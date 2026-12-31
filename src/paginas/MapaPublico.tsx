@@ -58,7 +58,6 @@ function limites({ lat, lng }: Coordenada): [[number, number], [number, number]]
 export function MapaPublico() {
   const [areas, setAreas] = useState<Area[] | null>(null)
   const [eliminacoes, setEliminacoes] = useState<Eliminacao[]>([])
-  const [chuva, setChuva] = useState<number | null>(null)
 
   useEffect(() => {
     let atual = true
@@ -68,7 +67,6 @@ export function MapaPublico() {
       buscarClima(),
     ]).then(([focos, feitas, clima]) => {
       if (!atual) return
-      setChuva(clima?.recenteMm ?? null)
       setEliminacoes(feitas)
       setAreas(agruparPorArea(focos, clima?.recenteMm ?? null))
     })
@@ -93,7 +91,6 @@ export function MapaPublico() {
         <li>
           <i className="vazado" /> Eliminado por moradores
         </li>
-        <li>{textoChuva(chuva, areas === null)}</li>
       </ul>
       <Mapa className="grande">
         <EnquadrarPontos pontos={areas?.map((a) => a.foco.local) ?? []} />
@@ -128,10 +125,4 @@ export function MapaPublico() {
       {areas?.length === 0 && <p>Nenhum foco pendente no momento.</p>}
     </section>
   )
-}
-
-export function textoChuva(chuva: number | null, carregando = false) {
-  if (carregando) return 'Consultando a chuva…'
-  if (chuva === null) return 'Chuva: dado indisponível agora'
-  return `Chuva em 7 dias: ${chuva.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mm`
 }
