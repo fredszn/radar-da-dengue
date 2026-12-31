@@ -4,14 +4,16 @@ import {
   estaPendente,
   type Andamento,
   type Denuncia,
+  type Eliminacao,
   type FocoPublico,
   type NovaDenuncia,
   type Visita,
 } from '../dominio/tipos'
-import { gerarExemplos } from './exemplos'
+import { gerarEliminacoes, gerarExemplos } from './exemplos'
 import type { Repositorio } from './repositorio'
 
 const CHAVE = 'radar-dengue:denuncias'
+const CHAVE_ELIMINACOES = 'radar-dengue:eliminacoes'
 const CHAVE_SESSAO = 'radar-dengue:agente'
 
 /** Guarda os dados no navegador. Serve para desenvolver e demonstrar sem servidor. */
@@ -32,7 +34,7 @@ export class RepositorioLocal implements Repositorio {
       criadaEm: new Date().toISOString(),
       visitas: [],
     })
-    this.gravar(denuncias)
+    this.gravar(CHAVE, denuncias)
     return protocolo
   }
 
@@ -58,6 +60,14 @@ export class RepositorioLocal implements Repositorio {
         criadaEm,
         local: centroDaCelula(local),
       }))
+  }
+
+  async registrarEliminacao(nova: Omit<Eliminacao, 'data'>): Promise<void> {
+    this.gravar(CHAVE_ELIMINACOES, [...this.lerEliminacoes(), { ...nova, data: new Date().toISOString() }])
+  }
+
+  async listarEliminacoes(): Promise<Eliminacao[]> {
+    return this.lerEliminacoes().map((e) => ({ ...e, local: e.local && centroDaCelula(e.local) }))
   }
 
   async entrar(email: string, senha: string): Promise<void> {
@@ -88,28 +98,33 @@ export class RepositorioLocal implements Repositorio {
     if (!estaPendente(d)) throw new Error('Esta denúncia já foi encerrada.')
     d.visitas.push({ ...visita, data: new Date().toISOString() })
     d.status = visita.resultado
-    this.gravar(denuncias)
+    this.gravar(CHAVE, denuncias)
   }
 
   restaurarExemplos(): void {
-    this.gravar(gerarExemplos(new Date()))
+    this.gravar(CHAVE, gerarExemplos(new Date()))
+    this.gravar(CHAVE_ELIMINACOES, gerarEliminacoes(new Date()))
   }
 
   private async exigirLogin() {
     if (!(await this.estaLogado())) throw new Error('Entre como agente para continuar.')
   }
 
-  private ler(): Denuncia[] {
-    const texto = this.dados.getItem(CHAVE)
-    if (texto) return JSON.parse(texto) as Denuncia[]
-    const exemplos = gerarExemplos(new Date())
-    this.gravar(exemplos)
-    return exemplos
+  private ler = () => this.lerLista(CHAVE, gerarExemplos)
+  private lerEliminacoes = () => this.lerLista(CHAVE_ELIMINACOES, gerarEliminacoes)
+
+  /** No primeiro acesso, grava e devolve os exemplos. */
+  private lerLista<T>(chave: string, exemplos: (agora: Date) => T[]): T[] {
+    const texto = this.dados.getItem(chave)
+    if (texto) return JSON.parse(texto) as T[]
+    const iniciais = exemplos(new Date())
+    this.gravar(chave, iniciais)
+    return iniciais
   }
 
-  private gravar(denuncias: Denuncia[]) {
+  private gravar(chave: string, itens: unknown[]) {
     try {
-      this.dados.setItem(CHAVE, JSON.stringify(denuncias))
+      this.dados.setItem(chave, JSON.stringify(itens))
     } catch {
       throw new Error('O armazenamento deste navegador está cheio. Restaure os dados de exemplo.')
     }

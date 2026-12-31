@@ -1,5 +1,5 @@
 import { MUNICIPIO } from '../config'
-import type { Denuncia, Status, TipoFoco, Visita } from '../dominio/tipos'
+import type { Coordenada, Denuncia, Eliminacao, Status, TipoFoco, Visita } from '../dominio/tipos'
 
 /** Denúncias FICTÍCIAS. Os pontos são deslocamentos a partir do centro, não endereços reais. */
 interface Exemplo {
@@ -29,15 +29,37 @@ const EXEMPLOS: Exemplo[] = [
   { tipo: 'outro', dias: 6, norte: -720, leste: 120, descricao: 'Bebedouro de animal.', visita: { resultado: 'descartada', dias: 4, observacao: 'Água trocada todo dia, sem foco.' } },
 ]
 
+const ELIMINACOES: Pick<Exemplo, 'tipo' | 'dias' | 'norte' | 'leste'>[] = [
+  { tipo: 'vaso', dias: 1, norte: 420, leste: -420 },
+  { tipo: 'outro', dias: 2, norte: -350, leste: 700 },
+  { tipo: 'vaso', dias: 3, norte: 640, leste: 560 },
+  { tipo: 'calha', dias: 5, norte: -1050, leste: -200 },
+]
+
 const METROS_POR_GRAU = 111_320
 
-export function gerarExemplos(agora: Date): Denuncia[] {
+function deslocar(norte: number, leste: number): Coordenada {
   const { lat, lng } = MUNICIPIO.centro
-  const ha = (dias: number) => new Date(agora.getTime() - dias * 86_400_000).toISOString()
+  return {
+    lat: lat + norte / METROS_POR_GRAU,
+    lng: lng + leste / (METROS_POR_GRAU * Math.cos((lat * Math.PI) / 180)),
+  }
+}
 
+const diasAntes = (agora: Date, dias: number) => new Date(agora.getTime() - dias * 86_400_000).toISOString()
+
+export function gerarEliminacoes(agora: Date): Eliminacao[] {
+  return ELIMINACOES.map(({ tipo, dias, norte, leste }) => ({
+    tipo,
+    data: diasAntes(agora, dias),
+    local: deslocar(norte, leste),
+  }))
+}
+
+export function gerarExemplos(agora: Date): Denuncia[] {
   return EXEMPLOS.map((e, i) => {
     const visitas: Visita[] = e.visita
-      ? [{ resultado: e.visita.resultado, observacao: e.visita.observacao, data: ha(e.visita.dias) }]
+      ? [{ resultado: e.visita.resultado, observacao: e.visita.observacao, data: diasAntes(agora, e.visita.dias) }]
       : []
     return {
       id: `exemplo-${i + 1}`,
@@ -46,13 +68,10 @@ export function gerarExemplos(agora: Date): Denuncia[] {
       larvas: e.larvas ?? false,
       descricao: e.descricao,
       referencia: 'Exemplo fictício',
-      local: {
-        lat: lat + e.norte / METROS_POR_GRAU,
-        lng: lng + e.leste / (METROS_POR_GRAU * Math.cos((lat * Math.PI) / 180)),
-      },
+      local: deslocar(e.norte, e.leste),
       foto: null,
       status: e.visita?.resultado ?? 'aberta',
-      criadaEm: ha(e.dias),
+      criadaEm: diasAntes(agora, e.dias),
       visitas,
     }
   })

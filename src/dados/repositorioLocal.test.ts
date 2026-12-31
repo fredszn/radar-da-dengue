@@ -63,6 +63,19 @@ describe('repositório local', () => {
     expect((await repo.listarDenuncias()).length).toBeGreaterThan(0)
   })
 
+  it('registra foco eliminado pelo morador sem criar denúncia', async () => {
+    const focos = (await repo.listarFocosPublicos()).length
+    const antes = (await repo.listarEliminacoes()).length
+    await repo.registrarEliminacao({ tipo: 'vaso', local: null })
+    await repo.registrarEliminacao({ tipo: 'pneu', local: nova.local })
+
+    const lista = await repo.listarEliminacoes()
+    expect(lista.length).toBe(antes + 2)
+    expect(lista.at(-2)?.local).toBeNull()
+    expect(lista.at(-1)?.local).toEqual({ lat: -4.271, lng: -41.781 }) // centro da quadra
+    expect((await repo.listarFocosPublicos()).length).toBe(focos)
+  })
+
   it('protocolo inexistente devolve null', async () => {
     expect(await repo.consultarProtocolo('RD-ZZZZZZ')).toBeNull()
   })

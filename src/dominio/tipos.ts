@@ -49,6 +49,14 @@ export interface Andamento {
   visitas: Pick<Visita, 'resultado' | 'data'>[]
 }
 
+/** Foco simples que o próprio morador eliminou. Não passa pela fila do agente. */
+export interface Eliminacao {
+  tipo: TipoFoco
+  data: string
+  /** Opcional, para o registro ser rápido. */
+  local: Coordenada | null
+}
+
 /** O que aparece no mapa público: o local é arredondado para não apontar uma casa. */
 export type FocoPublico = Pick<Denuncia, 'tipo' | 'larvas' | 'criadaEm' | 'local'>
 
