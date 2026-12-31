@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { MUNICIPIO } from './config'
+import { Denunciar } from './paginas/Denunciar'
 import { Inicio } from './paginas/Inicio'
 
 export function App() {
@@ -22,10 +23,14 @@ export function App() {
             </small>
           </span>
         </Link>
+        <nav aria-label="Principal">
+          <NavLink to="/denunciar">Denunciar</NavLink>
+        </nav>
       </header>
       <main>
         <Routes>
           <Route path="/" element={<Inicio />} />
+          <Route path="/denunciar" element={<Denunciar />} />
           <Route path="*" element={<Inicio />} />
         </Routes>
       </main>
