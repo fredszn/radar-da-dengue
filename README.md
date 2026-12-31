@@ -19,6 +19,18 @@ As orientações se baseiam na [cartilha do Ministério da Saúde](https://www.g
 
 As duas respostas têm ícone e evitam "sim" e "não", para não depender de vírgula nem de leitura fluente.
 
+## Alerta da semana
+
+Usa a previsão de chuva dos próximos 7 dias para agir antes de o foco aparecer. Mostra o que fazer antes e depois da chuva, em uma lista que recomeça toda segunda-feira. No painel, avisa o agente quando a chuva pode agravar focos pendentes.
+
+| Nível | Regra |
+| --- | --- |
+| Atenção | 3 ou mais dias com chuva previstos, ou 30 mm somados |
+| Cuidado | 1 ou 2 dias com chuva previstos, ou 10 mm nos últimos 7 dias |
+| Calma | Nenhum dos casos acima |
+
+Dia com chuva é o que tem previsão de 1 mm ou mais. **Os limites são escolhas deste projeto.** O alerta indica se o tempo favorece o mosquito; não prevê casos de dengue.
+
 ## Como executar
 
 Requer Node.js 22 ou mais recente.
@@ -38,7 +50,8 @@ Acesso de demonstração do agente: `agente@demo.local`, senha `demo1234`. O bot
 2. **Denúncia** com tipo de foco, larvas, local no mapa ou GPS, foto e protocolo.
 3. **Acompanhamento** pelo protocolo, com histórico de visitas.
 4. **Mapa de risco** público, por áreas de cerca de 220 m, sem mostrar o endereço exato.
-5. **Painel do agente** com login, fila priorizada, contagem regressiva, registro da visita e indicadores.
+5. **Alerta da semana**, com previsão de chuva e cuidados.
+6. **Painel do agente** com login, fila priorizada, contagem regressiva, registro da visita e indicadores.
 
 ## Como a prioridade é calculada
 
@@ -60,7 +73,7 @@ A partir de 65 pontos a prioridade é alta; a partir de 40, média. **Os pesos, 
 | --- | --- |
 | `src/dominio` | Regras de negócio: prazo, prioridade, distância e indicadores. Não depende de tela nem de banco |
 | `src/dados` | Acesso aos dados. As telas conhecem só a interface `Repositorio` |
-| `src/servicos` | Chuva (Open-Meteo) e tratamento da foto |
+| `src/servicos` | Clima (Open-Meteo), tratamento da foto e tarefas da semana |
 | `src/paginas` e `src/componentes` | Telas em React |
 | `src/config.ts` | Município: nome, coordenadas e zoom |
 
@@ -73,7 +86,8 @@ TypeScript, React, Vite, Vitest, Leaflet com mapas do [OpenStreetMap](https://ww
 - Sem servidor, uma denúncia feita no celular não aparece no computador, e o login é só demonstrativo. O próximo passo é o Supabase, com banco, fotos e login reais.
 - A contagem é uma estimativa: a temperatura altera o ciclo e a idade real do foco é desconhecida.
 - A eliminação pelo morador é autodeclarada: ninguém confere se o foco acabou.
-- A chuva é a mesma para toda a cidade.
+- A chuva e a previsão são as mesmas para toda a cidade, e a previsão pode errar.
+- As tarefas marcadas no alerta ficam só no aparelho da pessoa.
 
 ## Uso de inteligência artificial
 
