@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { IconeAjuda, IconeChuva, IconeResolver, IconeSol } from '../componentes/Icones'
+import { IconeAjuda, IconeChuva, IconeSol } from '../componentes/Icones'
 import { avaliarSemana, FONTES_TAREFAS, TAREFAS, vaiChover, type Clima, type DiaPrevisto } from '../dominio/alerta'
 import { buscarClima } from '../servicos/clima'
 import { lerTarefasFeitas, salvarTarefasFeitas } from '../servicos/tarefasDaSemana'
@@ -62,8 +62,7 @@ export function AlertaSemana() {
 
       <div className="acoes">
         <Link className="botao" to="/denunciar">
-          <IconeResolver />
-          Encontrei um foco
+          Denunciar água parada
         </Link>
         <Link className="botao secundario" to="/denunciar" state={{ precisaDeAjuda: true }}>
           <IconeAjuda />

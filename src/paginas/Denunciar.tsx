@@ -138,7 +138,7 @@ export function Denunciar() {
 
   return (
     <form className="estreita" onSubmit={enviar} noValidate>
-      <h1>Encontrei um foco</h1>
+      <h1>Denunciar água parada</h1>
       <p>Se for fácil, você resolve agora. Se for difícil, um agente visita o local.</p>
 
       <fieldset>

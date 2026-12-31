@@ -21,7 +21,7 @@ export function Inicio() {
           </p>
           <div className="acoes">
             <Link className="botao" to="/denunciar">
-              Encontrei um foco
+              Denunciar água parada
             </Link>
             <Link className="botao secundario" to="/acompanhar">
               Acompanhar denúncia
