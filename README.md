@@ -4,7 +4,7 @@ Protótipo de web app para denunciar focos do *Aedes aegypti* em Piripiri-PI e a
 
 **Diferencial:** cada denúncia abre uma contagem regressiva até o possível nascimento de mosquitos. A fila põe na frente os focos que ainda dá tempo de eliminar.
 
-> As denúncias de exemplo são fictícias. Nesta versão, os dados ficam no navegador (`localStorage`): cada pessoa vê apenas o que registrou no próprio aparelho.
+> As denúncias de exemplo são fictícias. Nesta versão, os dados ficam no navegador (`localStorage`): cada pessoa vê apenas o que registrou no próprio aparelho. Abas do mesmo navegador compartilham os dados e se atualizam sozinhas.
 
 ## Triagem: resolver ou pedir visita
 
@@ -43,6 +43,8 @@ npm run build   # gera a pasta dist/
 ```
 
 Acesso de demonstração do agente: `agente@demo.local`, senha `demo1234`. O botão "Restaurar exemplos", no painel, volta aos dados iniciais.
+
+Para demonstrar o fluxo completo, abra duas abas no mesmo navegador: o morador em **Denunciar** e o agente em **Agente**. A denúncia aparece na fila sem recarregar, e o resultado da visita aparece em **Acompanhar**.
 
 ## Funcionalidades
 
@@ -83,7 +85,7 @@ TypeScript, React, Vite, Vitest, Leaflet com mapas do [OpenStreetMap](https://ww
 
 ## Limitações
 
-- Sem servidor, uma denúncia feita no celular não aparece no computador, e o login é só demonstrativo. O próximo passo é o Supabase, com banco, fotos e login reais.
+- Sem servidor, uma denúncia feita no celular não aparece no computador, e o login é só demonstrativo. Um banco de dados com login real é trabalho futuro: basta criar outra classe com a interface `Repositorio`.
 - A contagem é uma estimativa: a temperatura altera o ciclo e a idade real do foco é desconhecida.
 - A eliminação pelo morador é autodeclarada: ninguém confere se o foco acabou.
 - A chuva e a previsão são as mesmas para toda a cidade, e a previsão pode errar.
